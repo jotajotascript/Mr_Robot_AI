@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StreetFeet · Mr Robot</title>
+  <meta name="description" content="StreetFeet — loja online de tênis. Fale com o Mr Robot e descubra se tem o seu número.">
+  <meta name="theme-color" content="#03020E">
+  <link rel="icon" href="assets/mr-robot.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <main class="pagina">
+
+    <header class="marca">
+    <img class="marca__icone" src="assets/logo.svg" alt="" width="132" height="106">
+      <h1 class="marca__nome">StreetFeet</h1>
+      <p class="marca__slogan">Do asfalto pro seu pé. 👟</p>
+    </header>
+
+    <nav class="links" aria-label="Links da StreetFeet">
+      <a class="link link--whatsapp" id="link-whatsapp" href="#" target="_blank" rel="noopener">💬 Falar no WhatsApp</a>
+      <a class="link" href="https://www.instagram.com/" target="_blank" rel="noopener">📸 Instagram</a>
+      <button class="link" type="button" data-pergunta="Qual o prazo de entrega e como funciona o frete?">🚚 Entrega e frete</button>
+      <button class="link" type="button" data-pergunta="Como funcionam as trocas e devoluções?">🔁 Trocas e devoluções</button>
+    </nav>
+
+    <section class="chat" id="chat" aria-label="Chat com o Mr Robot">
+      <header class="chat__topo">
+        <img class="chat__avatar" src="assets/mr-robot.svg" alt="" width="40" height="40">
+        <div class="chat__identidade">
+          <strong>Mr Robot</strong>
+          <span class="chat__status">online</span>
+        </div>
+        <span class="chat__demo" id="aviso-demo" hidden>modo demonstração</span>
+      </header>
+
+      <ol class="chat__mensagens" id="mensagens" aria-live="polite"></ol>
+
+      <div class="chat__sugestoes" id="sugestoes">
+        <button class="chip" type="button" data-pergunta="Tem Air Force 1 branco nº 42?">Tem Air Force 1 nº 42?</button>
+        <button class="chip" type="button" data-pergunta="Quero um tênis de corrida masculino até R$ 400">Corrida até R$ 400</button>
+        <button class="chip" type="button" data-pergunta="Qual o prazo de entrega?">Prazo de entrega?</button>
+      </div>
+
+      <form class="chat__form" id="form-chat">
+        <input class="chat__campo" id="campo-mensagem" type="text" maxlength="500"
+               placeholder="Pergunte sobre um tênis..." autocomplete="off" aria-label="Mensagem para o Mr Robot">
+        <button class="chat__enviar" id="botao-enviar" type="submit" aria-label="Enviar">➤</button>
+      </form>
+    </section>
+
+    <footer class="rodape">© StreetFeet · Projeto acadêmico</footer>
+  </main>
+</body>
+</html>

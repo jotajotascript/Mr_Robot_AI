@@ -1,0 +1,401 @@
+:root {
+  --asfalto: #03020e;
+  --concreto: #0f0626;
+  --concreto-claro: #2f234d;
+  --giz: #ede9f3;
+  --cimento: #9c92b8;
+  --volt: #6ff820;
+  --cone: #bf3ff9;
+  --zap: #25d366;
+
+  --roxo: #951ce7;
+  --roxo-profundo: #560a9a;
+  --lima: #adee5e;
+  --brilho-verde: 0 0 12px rgba(111, 248, 32, 0.45);
+  --brilho-roxo: 0 0 14px rgba(191, 63, 249, 0.45);
+
+  --fonte-titulo: "Bebas Neue", Impact, sans-serif;
+  --fonte-texto: "Inter", system-ui, sans-serif;
+
+  --raio: 14px;
+  --largura-max: 480px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--asfalto);
+  color: var(--giz);
+  font-family: var(--fonte-texto);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+body {
+  background:
+    radial-gradient(420px 320px at 50% 0%, rgba(149, 28, 231, 0.28), transparent 70%),
+    radial-gradient(300px 220px at 85% 12%, rgba(111, 248, 32, 0.10), transparent 70%),
+    var(--asfalto);
+  background-attachment: fixed;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.pagina {
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding: 32px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 100vh;
+}
+
+.marca {
+  text-align: center;
+}
+
+.marca__icone {
+  display: block;
+  margin: 0 auto 8px;
+  width: 132px;
+  height: auto;
+  filter: drop-shadow(0 0 10px rgba(191, 63, 249, 0.35));
+}
+
+.marca__nome {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  padding: 0 12px;
+  font-family: var(--fonte-titulo);
+  font-weight: 400;
+  font-size: 3.2rem;
+  letter-spacing: 2px;
+  line-height: 1;
+  text-transform: uppercase;
+  font-style: italic;
+  transform: skewX(-6deg);
+  color: var(--giz);
+  text-shadow: 2px 2px 0 var(--asfalto), var(--brilho-roxo);
+  isolation: isolate;
+}
+
+.marca__nome::before {
+  content: "";
+  position: absolute;
+  inset: 55% 0 8% 0;
+  background: linear-gradient(90deg, var(--volt), var(--cone));
+  transform: skewX(-20deg);
+  box-shadow: var(--brilho-verde);
+  z-index: -1;
+}
+
+.marca__slogan {
+  margin: 10px 0 0;
+  color: var(--cimento);
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.link {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--concreto-claro);
+  border-radius: var(--raio);
+  background: var(--concreto);
+  color: var(--giz);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.link:hover,
+.link:focus-visible {
+  border-color: var(--volt);
+  box-shadow: var(--brilho-verde);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.link--whatsapp {
+  background: var(--zap);
+  border-color: var(--zap);
+  color: var(--asfalto);
+}
+
+.link--whatsapp:hover,
+.link--whatsapp:focus-visible {
+  border-color: var(--giz);
+  box-shadow: 0 0 12px rgba(37, 211, 102, 0.45);
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--concreto-claro);
+  border-radius: var(--raio);
+  background: #08041a;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(191, 63, 249, 0.08), 0 12px 40px rgba(86, 10, 154, 0.25);
+}
+
+.chat__topo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--concreto);
+  border-bottom: 1px solid var(--concreto-claro);
+}
+
+.chat__avatar {
+  border-radius: 50%;
+  background: var(--asfalto);
+  box-shadow: 0 0 0 2px var(--concreto-claro), var(--brilho-roxo);
+}
+
+.chat__identidade {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.chat__status {
+  font-size: 0.8rem;
+  color: var(--volt);
+}
+
+.chat__status::before {
+  content: "● ";
+  text-shadow: var(--brilho-verde);
+}
+
+.chat__demo {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--cone);
+  color: var(--asfalto);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.chat__mensagens {
+  list-style: none;
+  margin: 0;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 360px;
+  overflow-y: auto;
+  scrollbar-color: var(--concreto-claro) transparent;
+}
+
+.balao {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.balao p {
+  margin: 0;
+}
+
+.balao--assistant {
+  align-self: flex-start;
+  background: var(--concreto-claro);
+  border-left: 3px solid var(--cone);
+  border-bottom-left-radius: 4px;
+}
+
+.balao--user {
+  align-self: flex-end;
+  background: var(--volt);
+  color: var(--asfalto);
+  border-bottom-right-radius: 4px;
+}
+
+.balao--erro {
+  align-self: flex-start;
+  background: transparent;
+  border: 1px solid #ff4d6d;
+  color: #ff8fa3;
+}
+
+.botao-whatsapp {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--zap);
+  color: var(--asfalto);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: normal;
+}
+
+.botao-whatsapp:hover,
+.botao-whatsapp:focus-visible {
+  filter: brightness(1.1);
+}
+
+.digitando {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.digitando span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--volt);
+  animation: pular 1.2s infinite ease-in-out;
+}
+
+.digitando span:nth-child(2) {
+  animation-delay: 0.15s;
+  background: var(--lima);
+}
+
+.digitando span:nth-child(3) {
+  animation-delay: 0.3s;
+  background: var(--cone);
+}
+
+@keyframes pular {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+  30% { transform: translateY(-5px); opacity: 1; }
+}
+
+.chat__sugestoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 14px 12px;
+}
+
+.chat__sugestoes[hidden] {
+  display: none;
+}
+
+.chip {
+  padding: 6px 12px;
+  border: 1px solid var(--cone);
+  border-radius: 999px;
+  background: transparent;
+  color: #d98bfc;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.chip:hover,
+.chip:focus-visible {
+  background: var(--cone);
+  color: var(--asfalto);
+  box-shadow: var(--brilho-roxo);
+  outline: none;
+}
+
+.chat__form {
+  display: flex;
+  gap: 8px;
+  padding: 12px 14px;
+  border-top: 1px solid var(--concreto-claro);
+  background: var(--concreto);
+}
+
+.chat__campo {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--concreto-claro);
+  border-radius: 999px;
+  background: var(--asfalto);
+  color: var(--giz);
+}
+
+.chat__campo::placeholder {
+  color: var(--cimento);
+}
+
+.chat__campo:focus {
+  outline: none;
+  border-color: var(--volt);
+  box-shadow: var(--brilho-verde);
+}
+
+.chat__enviar {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--volt);
+  color: var(--asfalto);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: box-shadow 0.15s;
+}
+
+.chat__enviar:hover,
+.chat__enviar:focus-visible {
+  box-shadow: var(--brilho-verde);
+  outline: none;
+}
+
+.chat__enviar:disabled,
+.chat__campo:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.rodape {
+  margin-top: auto;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--cimento);
+}
+
+@media (max-width: 480px) {
+  .chat__mensagens {
+    height: 55vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link,
+  .chip,
+  .chat__enviar {
+    transition: none;
+  }
+  .link:hover,
+  .link:focus-visible {
+    transform: none;
+  }
+  .digitando span {
+    animation: none;
+    opacity: 0.8;
+  }
+}
