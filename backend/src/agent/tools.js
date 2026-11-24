@@ -20,7 +20,16 @@ export function criarFerramentas(contexto) {
       precoMaximo: z.number().optional().describe("Preço máximo em reais, ex.: 400"),
     }),
     run: async (filtros) => {
-      const resultado = await buscar(filtros);
+      console.log("🔎 consultar_estoque chamada com:", JSON.stringify(filtros));
+      let resultado;
+      try {
+        resultado = await buscar(filtros);
+      } catch (erro) {
+        // Sem este log o erro some: o SDK repassa ao Claude e a API responde 200.
+        console.error("❌ consultar_estoque falhou:", erro);
+        throw erro;
+      }
+      console.log(`✅ consultar_estoque: ${resultado.encontrados.length} encontrados, ${resultado.alternativas.length} alternativas`);
       contexto.produtosConsultados.push(
         ...resultado.encontrados.map((p) => p.sku),
         ...resultado.alternativas.map((p) => p.sku),
