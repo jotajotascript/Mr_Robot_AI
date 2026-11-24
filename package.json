@@ -4,6 +4,8 @@
   "description": "Agente de atendimento com IA para e-commerce de pequenos e médios empreendedores",
   "private": true,
   "scripts": {
+    "build": "npm ci --prefix backend",
+    "start": "npm start --prefix backend",
     "test": "node --test"
   },
   "engines": {
